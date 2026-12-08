@@ -1,10 +1,21 @@
+# cooldown は、公開からその日数が経っていない版を version update で提案しない (security update には効かない。canon: facts/dependabot/cooldown-exempts-security-updates)。
+# 日数: major 30、minor 7、patch 3、semver で分けられないものは 7。
+# semver-*-days を書けるのは対応する ecosystem だけ (deno は対応、github-actions は default-days だけ。canon: facts/dependabot/cooldown-semver-keys-per-ecosystem)。
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+  # どの日数も deno.json の minimumDependencyAge (3 日) 以上にする。短いと、deno がまだ選ばない版を提案する。
   - package-ecosystem: deno
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
