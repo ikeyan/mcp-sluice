@@ -6,7 +6,7 @@
 # 入力 (作業ツリーのルートの .agent-sync/ の下):
 #   archetype/archetype.yaml  `source: https://<host>/<path>/<名前>.git#<40 桁の小文字 16 進の sha>` の形の行がちょうど 1 つ (名前は A-Z a-z 0-9 . _ - で、. と .. でない)。この sha が上流の固定で、書き換えが更新。
 #   archetype/archetype.lua   catalog.render で上流の部品を合成する。
-#   answers.yaml              全ての問いの答え。
+#   answers.yaml              全ての問いの答え。ただし agent_sync_sha は sync.sh が archetype.yaml の sha を渡す (archetect の -a。answers.yaml の同じ名前のキーに勝つ。canon: facts/archetect/composition-and-answers)。部品が、上流のファイルを同じ sha で指す行 (再利用ワークフローの `uses:` など) を描画するのに使う。
 #   generated                 前回の sync が置いたものの一覧。1 行 1 件 `<パス><TAB><置いたバイトの id>`、パスは LC_ALL=C の順で重複なし。初回は空のファイル。id は `git hash-object --no-filters` (git が使うオブジェクトの形式のハッシュで、sha1 のリポは 40 桁・sha256 のリポは 64 桁の小文字 16 進。改行・変換を通さないバイトそのもの。canon: facts/git/checkout-filters-vs-raw-blob)。
 #   描画に渡すのは archetype/ と answers.yaml のうち、追跡しているか無視されていないファイルの写しだけ。
 # 読む環境: PATH (git・archetect・realpath・awk・find と、macOS では sandbox-exec と otool、Linux では bwrap と ldd)・TMPDIR・GIT_CONFIG_*。取り出し用の作業リポジトリは `git init --object-format=sha1 --template=` で作るので、GIT_DEFAULT_HASH・init.defaultObjectFormat・GIT_TEMPLATE_DIR・init.templateDir は結果に効かない (上流の固定は 40 桁の SHA-1。canon: facts/git/local-env-vars-and-hook-env)。
@@ -132,7 +132,7 @@ main() {
   local bin rc=0
   bin=$(realpath "$(command -v archetect)")
   local args=(render "$run/ds/.agent-sync/archetype" --destination . --headless --offline
-    -c "$run/conf/archetect.yaml" -A "$run/ds/.agent-sync/answers.yaml")
+    -c "$run/conf/archetect.yaml" -A "$run/ds/.agent-sync/answers.yaml" -a "agent_sync_sha=$sha")
   case $(uname -s) in
   Darwin)
     command -v sandbox-exec >/dev/null || { echo "agent-sync: 描画を起動できない (sandbox-exec が PATH に無い)" >&2; exit 1; }
