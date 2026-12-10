@@ -7,5 +7,5 @@
 .claude/skills/pr-workflow/gh.md	72490cba1b6abb15219e5a88d717b9d42dfb6908
 .claude/skills/pr-workflow/github-mcp-server.md	8605087375ed58ef5c1053a53978187b5464752a
 .claude/skills/pr-workflow/pr.sh	3a04265a9228553a1d5c1e5a6740a4ced698e215
-.github/workflows/dependabot-automerge.yml	0b2a31b9939b4fa99a44198adb0fa0e090ccb8af
+.github/workflows/dependabot-automerge.yml	fabf63f1fc0c2fe38f919a6a036c10bfbab09bc0
 hooks/pre-push	707d465cec3356db6c9c53c3820434a750f80a9d
