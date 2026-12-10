@@ -25,5 +25,5 @@ jobs:
     with:
       cooldown-days: 7
       required-workflows: |
-        verify
+        nonexistent-probe-workflow
       exclude: |
