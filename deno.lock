@@ -1,7 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:fast-check@4.11.0": "4.11.0",
+    "npm:fast-check@4.11.1": "4.11.1",
     "npm:github-slugger@2.0.0": "2.0.0",
     "npm:markdown-it@15.0.3": "15.0.3",
     "npm:parse5@8.1.1": "8.1.1"
@@ -16,8 +16,8 @@
     "entities@9.0.0": {
       "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg=="
     },
-    "fast-check@4.11.0": {
-      "integrity": "sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==",
+    "fast-check@4.11.1": {
+      "integrity": "sha512-Kj5b8mS4aSm19XLX0jMewF+uixh57G8Uw2kE5vhjXETUuJzAQ6r3j3c3intUplKjbw4q8nq9UkBHeSHw4gw5tA==",
       "dependencies": [
         "pure-rand"
       ]
@@ -64,7 +64,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:fast-check@4.11.0",
+      "npm:fast-check@4.11.1",
       "npm:github-slugger@2.0.0",
       "npm:markdown-it@15.0.3",
       "npm:parse5@8.1.1"
